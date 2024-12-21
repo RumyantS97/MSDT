@@ -54,7 +54,7 @@ win_height = 500
 win_width = 700
 window = display.set_mode((win_width,win_height))
 display.set_caption("Шутер")
-background = transform.scale(image.load("galaxy.jpg"),(700,500))
+background = transform.scale(image.load("assets/images/galaxy.jpg"), (700, 500))
 
 lost = 0
 score = 0
@@ -68,16 +68,16 @@ font2 = font.SysFont('Arial', 36)
 win = font1.render('YOU WIN', True, (255, 255, 255))
 lose = font1.render('YOU LOSE', True, (180, 0, 0))
 
-player = Player('rocket.png', 5, win_height - 80, 80, 100, 4)
-monster1 = Enemy('ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
-monster2 = Enemy('ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
-monster3 = Enemy('ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
-monster4 = Enemy('ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
-monster5 = Enemy('ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+player = Player('assets/images/rocket.png', 5, win_height - 80, 80, 100, 4)
+monster1 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+monster2 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+monster3 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+monster4 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+monster5 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
 
-astro1 = Asteroid('asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
-astro2 = Asteroid('asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
-astro3 = Asteroid('asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+astro1 = Asteroid('assets/images/asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+astro2 = Asteroid('assets/images/asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
+astro3 = Asteroid('assets/images/asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2 , 5))
 
 monsters = sprite.Group()
 monsters.add(monster1)
@@ -93,12 +93,12 @@ asteroids.add(astro3)
 
 bullets = sprite.Group()
 
-img_bullet = "bullet.png"
+img_bullet = "assets/images/bullet.png"
 
 mixer.init()
-mixer.music.load('space.ogg')
+mixer.music.load('assets/music/space.ogg')
 mixer.music.play()
-fire_sound = mixer.Sound('fire.ogg')
+fire_sound = mixer.Sound('assets/music/fire.ogg')
 
 game = True
 finish = False
@@ -150,17 +150,17 @@ while game:
         collides = sprite.groupcollide(monsters, bullets, True, True)
         for c in collides:
             score = score + 1
-            monster = Enemy('ufo2.png', randint(80, win_width - 80), -40, 80, 50, randint(2 , 5))
+            monster = Enemy('assets/images/ufo2.png', randint(80, win_width - 80), -40, 80, 50, randint(2 , 5))
             monsters.add(monster)
             
         collides2 = sprite.spritecollide(player, monsters, False)
         for c in collides2:
-            monster = Enemy('ufo2.png', randint(80, win_width - 80), -40, 80, 50, randint(2 , 5))
+            monster = Enemy('assets/images/ufo2.png', randint(80, win_width - 80), -40, 80, 50, randint(2 , 5))
             monsters.add(monster)
         
         collides3 = sprite.spritecollide(player, asteroids, False)
         for c in collides3:
-            astro = Asteroid('asteroid.png', randint(80, win_width - 80), -40, 80, 50, randint(2 , 5))
+            astro = Asteroid('assets/images/asteroid.png', randint(80, win_width - 80), -40, 80, 50, randint(2 , 5))
             asteroids.add(astro)
 
         if sprite.spritecollide(player, monsters, False) or sprite.spritecollide(player, asteroids, False):
