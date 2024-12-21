@@ -3,6 +3,8 @@ from time import time as timer
 
 import pygame as pg
 
+from config import config
+
 
 class GameSprite(pg.sprite.Sprite):
     def __init__(self, player_image, player_x, player_y, size_x, size_y, player_speed):
@@ -22,11 +24,11 @@ class Player(GameSprite):
         keys_pressed = pg.key.get_pressed()
         if keys_pressed[pg.K_LEFT] and self.rect.x > 5:
             self.rect.x -= self.speed
-        if keys_pressed[pg.K_RIGHT] and self.rect.x < win_width - 80:
+        if keys_pressed[pg.K_RIGHT] and self.rect.x < win_width - config.PLAYER_IMG_WIDTH:
             self.rect.x += self.speed
 
     def fire(self):
-        bullet = Bullet(img_bullet, self.rect.centerx, self.rect.top, 15, 20, -15)
+        bullet = Bullet(config.BULLET_IMG, self.rect.centerx, self.rect.top, 15, 20, -15)
         bullets.add(bullet)
 
 
@@ -37,7 +39,7 @@ class Enemy(GameSprite):
             self.rect.y += self.speed
         else:
             self.rect.y = 0
-            self.rect.x = randint(80, win_width - 80)
+            self.rect.x = randint(config.MONSTER_IMG_WIDTH, win_width - config.MONSTER_IMG_WIDTH)
             lost = lost + 1
 
 
@@ -48,7 +50,7 @@ class Asteroid(GameSprite):
             self.rect.y += self.speed
         else:
             self.rect.y = 0
-            self.rect.x = randint(80, win_width - 80)
+            self.rect.x = randint(config.ASTEROID_IMG_WIDTH, win_width - config.ASTEROID_IMG_WIDTH)
 
 
 class Bullet(GameSprite):
@@ -58,34 +60,33 @@ class Bullet(GameSprite):
             self.kill()
 
 
-win_height = 500
-win_width = 700
+win_height = config.WINDOW_HEIGHT
+win_width = config.WINDOW_WIDTH
 window = pg.display.set_mode((win_width, win_height))
-pg.display.set_caption("Шутер")
-background = pg.transform.scale(pg.image.load("assets/images/galaxy.jpg"), (700, 500))
+pg.display.set_caption(config.WINDOW_TITLE)
+background = pg.transform.scale(pg.image.load(config.BACKGROUND_IMG), (config.WINDOW_WIDTH, config.WINDOW_HEIGHT))
 
 lost = 0
 score = 0
 goal = 10
-max_lost = 10
-life = 3
+life = config.LIFE
 
 pg.font.init()
-font1 = pg.font.SysFont('Arial', 36)
-font2 = pg.font.SysFont('Arial', 36)
-win = font1.render('YOU WIN', True, (255, 255, 255))
-lose = font1.render('YOU LOSE', True, (180, 0, 0))
+font1 = pg.font.SysFont(config.MAIN_FONT, config.MAIN_FONT_SIZE)
+font2 = pg.font.SysFont(config.MAIN_FONT, config.MAIN_FONT_SIZE)
+win = font1.render(config.WIN_CAPTION, True, config.WIN_BG_COLOR)
+lose = font1.render(config.LOSE_CAPTION, True, config.LOSE_BG_COLOR)
 
-player = Player('assets/images/rocket.png', 5, win_height - 80, 80, 100, 4)
-monster1 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
-monster2 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
-monster3 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
-monster4 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
-monster5 = Enemy('assets/images/ufo2.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
+player = Player(config.PLAYER_IMG, 5, win_height - config.PLAYER_IMG_WIDTH, config.PLAYER_IMG_WIDTH, config.PLAYER_IMG_HEIGHT, 4)
+monster1 = Enemy(config.MONSTER_IMG, randint(5, win_width - 5), 0, config.MONSTER_IMG_WIDTH, config.MONSTER_IMG_HEIGHT, randint(config.MONSTER_SPEED_MIN, config.MONSTER_SPEED_MAX))
+monster2 = Enemy(config.MONSTER_IMG, randint(5, win_width - 5), 0, config.MONSTER_IMG_WIDTH, config.MONSTER_IMG_HEIGHT, randint(config.MONSTER_SPEED_MIN, config.MONSTER_SPEED_MAX))
+monster3 = Enemy(config.MONSTER_IMG, randint(5, win_width - 5), 0, config.MONSTER_IMG_WIDTH, config.MONSTER_IMG_HEIGHT, randint(config.MONSTER_SPEED_MIN, config.MONSTER_SPEED_MAX))
+monster4 = Enemy(config.MONSTER_IMG, randint(5, win_width - 5), 0, config.MONSTER_IMG_WIDTH, config.MONSTER_IMG_HEIGHT, randint(config.MONSTER_SPEED_MIN, config.MONSTER_SPEED_MAX))
+monster5 = Enemy(config.MONSTER_IMG, randint(5, win_width - 5), 0, config.MONSTER_IMG_WIDTH, config.MONSTER_IMG_HEIGHT, randint(config.MONSTER_SPEED_MIN, config.MONSTER_SPEED_MAX))
 
-astro1 = Asteroid('assets/images/asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
-astro2 = Asteroid('assets/images/asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
-astro3 = Asteroid('assets/images/asteroid.png', randint(5, win_width - 5), 0, 80, 50, randint(2, 5))
+astro1 = Asteroid(config.ASTEROID_IMG, randint(5, win_width - 5), 0, config.ASTEROID_IMG_WIDTH, config.ASTEROID_IMG_HEIGHT, randint(config.ASTEROID_SPEED_MIN, config.ASTEROID_SPEED_MAX))
+astro2 = Asteroid(config.ASTEROID_IMG, randint(5, win_width - 5), 0, config.ASTEROID_IMG_WIDTH, config.ASTEROID_IMG_HEIGHT, randint(config.ASTEROID_SPEED_MIN, config.ASTEROID_SPEED_MAX))
+astro3 = Asteroid(config.ASTEROID_IMG, randint(5, win_width - 5), 0, config.ASTEROID_IMG_WIDTH, config.ASTEROID_IMG_HEIGHT, randint(config.ASTEROID_SPEED_MIN, config.ASTEROID_SPEED_MAX))
 
 monsters = pg.sprite.Group()
 monsters.add(monster1)
@@ -101,12 +102,10 @@ asteroids.add(astro3)
 
 bullets = pg.sprite.Group()
 
-img_bullet = "assets/images/bullet.png"
-
 pg.mixer.init()
-pg.mixer.music.load('assets/music/space.ogg')
+pg.mixer.music.load(config.SPACE_SOUND)
 pg.mixer.music.play()
-fire_sound = pg.mixer.Sound('assets/music/fire.ogg')
+fire_sound = pg.mixer.Sound(config.FIRE_SOUND)
 
 game = True
 finish = False
@@ -120,11 +119,11 @@ while game:
             game = False
         elif e.type == pg.KEYDOWN:
             if e.key == pg.K_SPACE:
-                if num_fire < 5 and rel_time == False:
+                if num_fire < config.CAGE_SIZE and rel_time == False:
                     fire_sound.play()
                     player.fire()
                     num_fire = num_fire + 1
-                if num_fire >= 5 and rel_time == False:
+                if num_fire >= config.CAGE_SIZE and rel_time == False:
                     rel_time = True
                     last_time = timer()
 
@@ -147,8 +146,8 @@ while game:
             now_time = timer()
 
             if now_time - last_time < 3:
-                reload = font2.render('Wait, reload...', 1, (150, 0, 0))
-                window.blit(reload, (260, 460))
+                reload = font2.render(config.RELOAD_CAPTION, 1, config.RELOAD_BG_COLOR)
+                window.blit(reload, config.RELOAD_POSITION)
             else:
                 num_fire = 0
                 rel_time = False
@@ -156,17 +155,17 @@ while game:
         collides = pg.sprite.groupcollide(monsters, bullets, True, True)
         for c in collides:
             score = score + 1
-            monster = Enemy('assets/images/ufo2.png', randint(80, win_width - 80), -40, 80, 50, randint(2, 5))
+            monster = Enemy(config.MONSTER_IMG, randint(config.MONSTER_IMG_WIDTH, win_width - config.MONSTER_IMG_WIDTH), -40, config.MONSTER_IMG_WIDTH, config.MONSTER_IMG_HEIGHT, randint(config.MONSTER_SPEED_MIN, config.MONSTER_SPEED_MAX))
             monsters.add(monster)
 
         collides2 = pg.sprite.spritecollide(player, monsters, False)
         for c in collides2:
-            monster = Enemy('assets/images/ufo2.png', randint(80, win_width - 80), -40, 80, 50, randint(2, 5))
+            monster = Enemy(config.MONSTER_IMG, randint(config.MONSTER_IMG_WIDTH, win_width - config.MONSTER_IMG_WIDTH), -40, config.MONSTER_IMG_WIDTH, config.MONSTER_IMG_HEIGHT, randint(config.MONSTER_SPEED_MIN, config.MONSTER_SPEED_MAX))
             monsters.add(monster)
 
         collides3 = pg.sprite.spritecollide(player, asteroids, False)
         for c in collides3:
-            astro = Asteroid('assets/images/asteroid.png', randint(80, win_width - 80), -40, 80, 50, randint(2, 5))
+            astro = Asteroid(config.ASTEROID_IMG, randint(config.ASTEROID_IMG_WIDTH, win_width - config.ASTEROID_IMG_WIDTH), -40, config.ASTEROID_IMG_WIDTH, config.ASTEROID_IMG_HEIGHT, randint(config.ASTEROID_SPEED_MIN, config.ASTEROID_SPEED_MAX))
             asteroids.add(astro)
 
         if pg.sprite.spritecollide(player, monsters, False) or pg.sprite.spritecollide(player, asteroids, False):
@@ -174,22 +173,22 @@ while game:
             pg.sprite.spritecollide(player, asteroids, True)
             life = life - 1
 
-        if life == 0 or lost > max_lost:
+        if life == 0 or lost > config.MAX_LOST:
             finish = True
-            window.blit(lose, (200, 200))
+            window.blit(lose, config.LOSE_POSITION)
 
         if score >= goal:
             finish = True
-            window.blit(win, (200, 200))
+            window.blit(win, config.WIN_POSITION)
 
-        text = font2.render("Счет: " + str(score), 1, (255, 255, 255))
-        window.blit(text, (10, 20))
+        text = font2.render(config.SCORE_CAPTION.format(score=score), 1, config.SCORE_BG_COLOR)
+        window.blit(text, config.SCORE_POSITION)
 
-        text_lose = font2.render("Пропущено: " + str(lost), 1, (255, 255, 255))
-        window.blit(text_lose, (10, 50))
+        text_lose = font2.render(config.LOST_BULLETS_CAPTION.format(lost_bullets=lost), 1, config.LOST_BULLETS_BG_COLOR)
+        window.blit(text_lose, config.LOST_BULLETS_POSITION)
 
-        text_life = font1.render(str(life), 1, (0, 150, 0))
-        window.blit(text_life, (650, 10))
+        text_life = font1.render(config.LIFE_CAPTION.format(life=life), 1, config.LIFE_BG_COLOR)
+        window.blit(text_life, config.LIFE_POSITION)
 
         pg.display.update()
 
