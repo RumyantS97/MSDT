@@ -45,20 +45,24 @@ class Config:
     MONSTER_IMG_HEIGHT: int = 50
     MONSTER_SPEED_MIN: int = 2
     MONSTER_SPEED_MAX: int = 5
+    MONSTER_NUM: int = 5
 
     ASTEROID_IMG: str = "assets/images/asteroid.png"
     ASTEROID_IMG_WIDTH: int = 80
     ASTEROID_IMG_HEIGHT: int = 50
     ASTEROID_SPEED_MIN: int = 2
     ASTEROID_SPEED_MAX: int = 5
+    ASTEROID_NUM: int = 3
 
     SPACE_SOUND: str = "assets/music/space.ogg"
     FIRE_SOUND: str = "assets/music/fire.ogg"
     BULLET_IMG: str = "assets/images/bullet.png"
 
     MAX_LOST: int = 10
+    GOAL: int = 10
     LIFE: int = 3
     CAGE_SIZE: int = 5
+    RECHARGE_TIME: float = 3.
 
 
 config = Config()
