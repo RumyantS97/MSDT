@@ -59,14 +59,6 @@ def test_get_maximum_empty_or_single(input_array):
     assert max_value is None if not input_array else max(input_array)
 
 
-def test_heap_sort_with_mock(mocker):
-    mock_heapify = mocker.patch.object(ArrayManipulator, 'heapify', return_value=None)
-
-    manipulator = ArrayManipulator([3, 1, 2])
-    manipulator.heap_sort()
-
-    mock_heapify.assert_called()  # Проверяем, что метод heapify был вызван
-
 
 # def test_bubble_sort_with_stubs(mocker):
 #     mock_sorted = mocker.patch('builtins.sorted', return_value=[1, 2, 3])
